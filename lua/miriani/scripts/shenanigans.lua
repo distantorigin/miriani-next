@@ -432,7 +432,7 @@ ImportXML([=[
   <trigger
    enabled="y"
    group="shenanigans"
-   match="^You grab the handles on an? .+ and .+ it shut with a resounding bang\.$"
+      match="^(?:You grab|.+? grabs) the handles on an? .+? (?:coffin|casket|sarcophagus)\b.*? and (?:slam|slams) it shut with a resounding bang\.$"
    regexp="y"
    send_to="12"
    sequence="100"
@@ -443,12 +443,23 @@ ImportXML([=[
   <trigger
    enabled="y"
    group="shenanigans"
-   match="^You slowly lower the lid on an? .+\. It thunks firmly into place, sealing it off\.$"
+   match="^(?:You slowly lower|.+? slowly lowers) the lid on an? .+? (?:coffin|casket|sarcophagus)\b.*?\. It thunks firmly into place, sealing it off\.$"
    regexp="y"
    send_to="12"
    sequence="100"
   >
   <send>mplay("misc/Uncategorized/coffinSlam")</send>
+  </trigger>
+  
+  <trigger
+   enabled="y"
+   group="shenanigans"
+   match="^(?:You lift|.+? lifts) the lid on an? .+? (?:coffin|casket|sarcophagus)\b.*?\.$"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Uncategorized/coffinOpen")</send>
   </trigger>
   
   </triggers>

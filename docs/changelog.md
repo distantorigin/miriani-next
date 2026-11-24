@@ -1,5 +1,10 @@
 # Miriani-Next Changelog
 
+## Version 4.3.02 (In Progress)
+
+### New
+- Added sounds for closing coffin beds.
+
 ## Version 4.3.01
 
 ### New

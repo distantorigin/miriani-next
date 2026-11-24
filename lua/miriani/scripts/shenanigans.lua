@@ -429,5 +429,27 @@ ImportXML([=[
   <send>mplay("misc/Bathroom/ShowerEnd")</send>
   </trigger>
     
+  <trigger
+   enabled="y"
+   group="shenanigans"
+   match="^You grab the handles on an? .+ and .+ it shut with a resounding bang\.$"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Uncategorized/coffinSlam")</send>
+  </trigger>
+  
+  <trigger
+   enabled="y"
+   group="shenanigans"
+   match="^You slowly lower the lid on an? .+\. It thunks firmly into place, sealing it off\.$"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Uncategorized/coffinSlam")</send>
+  </trigger>
+  
   </triggers>
 ]=])

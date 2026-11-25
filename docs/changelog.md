@@ -5,6 +5,9 @@
 ### New
 - Added sounds for opening and closing coffin beds.
 
+### Fixed
+- Flight control announcements will now use FC OOB messages to determine the name, which should let them match regardless of what your flight scanner is called.
+
 ## Version 4.3.01
 
 ### New

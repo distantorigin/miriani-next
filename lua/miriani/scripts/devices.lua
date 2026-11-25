@@ -1,6 +1,54 @@
 -- @module devices
 -- Device sounds and notifications
 
+-- Flight control scanner announcements. wildcards[1] is the announcement text.
+-- Called by the per-announcement trigger built in register_flight_scanner.
+function handle_flight_scanner(name, line, wildcards)
+  local clean_message = wildcards[1]
+
+  -- If fc_sector_numbers option is enabled, substitute sector names with numbers
+  if config:get_option("fc_sector_numbers").value == "yes" then
+    for sector_name, sector_num in pairs(sector_numbers) do
+      -- Pattern 1: "Flight control in [sector name]"
+      clean_message = clean_message:gsub("Flight control in " .. sector_name, "Flight control in Sector " .. sector_num)
+      -- Pattern 2: "[ship] to [sector name] flight control"
+      clean_message = clean_message:gsub("to " .. sector_name .. " flight control", "to sector " .. sector_num .. " flight control")
+    end
+  end
+
+  print_color({clean_message, "flight"})
+  channel("flight", clean_message, {"flight"})
+
+  if string.find(clean_message, "we detect.+Ontanka") then
+    mplay("comm/praelorInbound", "communication")
+  end -- if praelor activity
+  mplay("comm/flight", "communication")
+end
+
+-- The server sends "#$#soundpack fc | <scanner title>" immediately before a
+-- scanner announces. Build a one-shot trigger for exactly that title so scanners
+-- are recognised whatever they're called, and anything that merely looks like
+-- an announcement doesn't match.
+function register_flight_scanner(title)
+  local id = "FlightScannerOOB_" .. GetUniqueNumber()
+  local escaped = title:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?%{%}%|\\]", "\\%0")
+  -- Titles are capitalised at the start of a sentence, hence case-insensitive.
+  -- Belt scanners are heard from afar: "From <loc>, you hear <title> announce, ..."
+  local pattern = '(?i)^(?:From .+?, you hear )?' .. escaped .. ' announces?, "(.+?)"$'
+
+  AddTriggerEx(id, pattern, "",
+    bit.bor(trigger_flag.Enabled,
+            trigger_flag.RegularExpression,
+            trigger_flag.OmitFromOutput,
+            trigger_flag.Temporary,
+            trigger_flag.Replace,
+            trigger_flag.OneShot),
+    custom_colour.NoChange, 0, "", "handle_flight_scanner", sendto.script, 50)
+
+  -- If the announcement never shows up, don't leave the trigger lying around.
+  DoAfterSpecial(2, 'DeleteTrigger("' .. id .. '")', sendto.script)
+end
+
 -- Re-run a camera line through the triggers so it gets its normal sounds.
 -- When the camera is gagged, a catch-all omit trigger is enabled for the
 -- duration so the text itself never reaches the output window, and
@@ -130,46 +178,6 @@ ImportXML([=[
    send_to="12"
   >
   <send>play("miriani/device/UnreadPosts.ogg")</send>
-  </trigger>
-
-  <trigger
-   enabled="y"
-   name="FlightControlScanner"
-   group="devices"
-   match="^(?:A|From).* flight control scanner \w+, &quot;(.+?)&quot;$"
-   regexp="y"
-   omit_from_output="y"
-   send_to="14"
-   sequence="100"
-  >
-  <send>
-   local scanner_name = GetVariable("fc_scanner_name") or "flight control"
-   local message = "%1"
- 
-   local clean_message = message:gsub("^A .+flight control scanner.+announces, ", ""):gsub("^From .* flight control scanner .*, ", "")
-
-   -- If fc_sector_numbers option is enabled, substitute sector names with numbers
-   if config:get_option("fc_sector_numbers").value == "yes" then
-     -- Try to find and replace sector names with numbers
-     for sector_name, sector_num in pairs(sector_numbers) do
-       -- Pattern 1: "Flight control in [sector name]"
-       clean_message = clean_message:gsub("Flight control in " .. sector_name, "Flight control in Sector " .. sector_num)
-       -- Pattern 2: "[ship] to [sector name] flight control"
-       clean_message = clean_message:gsub("to " .. sector_name .. " flight control", "to sector " .. sector_num .. " flight control")
-     end
-   end
-
-   print_color({clean_message, "flight"})
-   channel("flight", clean_message, {"flight"})
-
-   if string.find (clean_message, "we detect.+Ontanka") then
-     mplay ("comm/praelorInbound", "communication")
-   end -- if praelor activity
-   mplay ("comm/flight", "communication")
-
-   -- Clear the stored scanner name
-   DeleteVariable("fc_scanner_name")
-  </send>
   </trigger>
 
   <trigger

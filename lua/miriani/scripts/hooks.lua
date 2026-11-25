@@ -323,8 +323,8 @@ ImportXML([=[
    sequence="10"
   >
   <send>
-   -- Store flight control scanner name for the upcoming message
-   SetVariable("fc_scanner_name", "%1")
+   -- Build a trigger for the upcoming scanner announcement from its title
+   register_flight_scanner([==[%1]==])
   </send>
   </trigger>
 

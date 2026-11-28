@@ -7,6 +7,7 @@
 
 ### Fixed
 - Flight control announcements will now use FC OOB messages to determine the name, which should let them match regardless of what your flight scanner is called.
+- Local editing works again for objects with quotes in the name.
 
 ## Version 4.3.01
 

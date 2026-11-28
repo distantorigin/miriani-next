@@ -80,6 +80,21 @@ function MCP:generate_datatag()
 end
 
 -- Parse MCP argument string, handling quoted values
+-- Find the next closing quote at or after pos, skipping backslash-escaped characters.
+local function find_closing_quote(str, pos)
+  while pos <= #str do
+    local c = str:sub(pos, pos)
+    if c == "\\" then
+      pos = pos + 2
+    elseif c == '"' then
+      return pos
+    else
+      pos = pos + 1
+    end
+  end
+  return nil
+end
+
 function MCP:parse_argstr(str)
   local args = {}
   if not str then return args end
@@ -94,11 +109,12 @@ function MCP:parse_argstr(str)
       if quote_start > pos then
         table.insert(parts, {text = str:sub(pos, quote_start - 1), quoted = false})
       end
-      -- Find closing quote
-      local quote_end = str:find('"', quote_start + 1, true)
+      -- Find closing quote (MCP quoted strings use backslash escapes for \" and \\)
+      local quote_end = find_closing_quote(str, quote_start + 1)
       if quote_end then
         -- Add quoted content (including empty strings)
-        table.insert(parts, {text = str:sub(quote_start + 1, quote_end - 1), quoted = true})
+        local text = str:sub(quote_start + 1, quote_end - 1):gsub("\\(.)", "%1")
+        table.insert(parts, {text = text, quoted = true})
         pos = quote_end + 1
       else
         -- No closing quote, treat rest as unquoted
@@ -353,7 +369,7 @@ function MCP:send_edit_back(filepath)
   -- Send simpleedit-set command
   Send(string.format('#$#dns-org-mud-moo-simpleedit-set %s reference: "%s" type: %s content*: "" _data-tag: %s',
     self.constants.auth_key,
-    edit.reference,
+    (edit.reference:gsub('[\\"]', '\\%0')),
     edit.type,
     datatag))
 

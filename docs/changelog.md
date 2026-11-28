@@ -1,6 +1,6 @@
 # Miriani-Next Changelog
 
-## Version 4.3.02 (In Progress)
+## Version 4.3.02
 
 ### New
 - Added sounds for opening and closing coffin beds.

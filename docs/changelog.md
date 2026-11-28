@@ -1,5 +1,10 @@
 # Miriani-Next Changelog
 
+## Version 4.3.03 (In Progress)
+
+### New
+- Added sound support for coffin beds closing while inside.
+
 ## Version 4.3.02
 
 ### New

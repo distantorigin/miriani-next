@@ -440,10 +440,10 @@ ImportXML([=[
   <send>mplay("misc/Uncategorized/coffinSlam")</send>
   </trigger>
   
-  <trigger
+<trigger
    enabled="y"
    group="shenanigans"
-   match="^(?:You slowly lower|.+? slowly lowers) the lid on an? .+? (?:coffin|casket|sarcophagus)\b.*?\. It thunks firmly into place, sealing it off\.$"
+   match="^(?:You slowly lower|.+? slowly lowers) the lid on an? .+? (?:coffin|casket|sarcophagus)\b.*?\. It thunks firmly into place, sealing (?:it off|.+? inside)\.$"
    regexp="y"
    send_to="12"
    sequence="100"

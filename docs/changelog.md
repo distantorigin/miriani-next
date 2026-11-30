@@ -4,6 +4,13 @@
 
 ### New
 - Added sound support for coffin beds closing while inside.
+- Added sounds for lifting and replacing wall panels on ships.
+- Added sounds for ships entering and exiting the mission jumpgate.
+- Santa box computer messages now match more accurately and play a small jingle sound when text has been replaced.
+
+### Fixed
+
+- Ships with "Mission" in their name no longer play the exit sound when entering a sector.
 
 ## Version 4.3.02
 

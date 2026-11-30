@@ -534,21 +534,79 @@ computer_transforms = {
 
 -- Apply computer transform if shorten_computer is enabled
 -- Returns transformed string or nil if no transform applies
-function apply_computer_transform(message)
+-- nocase: message is lowercased, so match against lowercased patterns
+function apply_computer_transform(message, nocase)
   if config:get_option("shorten_computer").value ~= "yes" then
     return nil
   end
 
   for _, entry in ipairs(computer_transforms) do
-    local matches = {string.match(message, entry.pattern)}
+    local pattern = nocase and string.lower(entry.pattern) or entry.pattern
+    local matches = {string.match(message, pattern)}
     if #matches > 0 then
       local ok, result = pcall(entry.transform, unpack(matches))
       if ok and result and result ~= "" then
+        if nocase then
+          result = string.upper(string.sub(result, 1, 1)) .. string.sub(result, 2)
+        end
         return result
       end
     end
   end
 
+  return nil
+end
+
+-- Santa box: a holiday item that swaps words in computer messages ("repair"
+-- becomes "elven work") and sometimes shouts them. These undo the swap so the
+-- message can match the normal computer actions. Only the common swaps are
+-- covered.
+santa_computer_filters = {
+  {"elven work", "repair"},
+  {"reindeer", "wormhole drive"},
+  {"rudolph", "autopilot"},
+  {"sleigh", "ship"},
+  {"elves", "drones"},
+  {"elf", "drone"},
+}
+
+-- Ordinary words, only swapped back once a message is known to be Santa's
+santa_computer_filters_weak = {
+  {"present", "cargo"},
+}
+
+local function santa_replace(text, filters)
+  local changed = false
+  for _, filter in ipairs(filters) do
+    local escaped = string.gsub(filter[1], "%p", "%%%0")
+    local replacement = string.gsub(filter[2], "%%", "%%%%")
+    local count
+    text, count = string.gsub(text, "%f[%w]" .. escaped .. "%f[%W]", replacement)
+    if count > 0 then
+      changed = true
+    end
+  end
+  return text, changed
+end
+
+-- Returns the lowercased, un-swapped message and true if the message came
+-- from a Santa box, otherwise the original message and false.
+function unsanta_computer_message(message)
+  local result, changed = santa_replace(string.lower(message), santa_computer_filters)
+  if not changed then
+    return message, false
+  end
+  result = santa_replace(result, santa_computer_filters_weak)
+  return result, true
+end
+
+-- Case-insensitive lookup into computer_actions (for lowercased Santa messages)
+function find_computer_action_nocase(message)
+  for key, action in pairs(computer_actions) do
+    if string.lower(key) == message then
+      return action
+    end
+  end
   return nil
 end
 
@@ -594,8 +652,14 @@ ImportXML([=[
      str = "%0"
    end
 
+   -- Undo Santa box word swaps so its messages match the usual actions
+   local match_message, is_santa = unsanta_computer_message(message)
+   if is_santa then
+     mplay("misc/Santa Box Sounds/computer", "computer")
+   end
+
    -- Apply computer transforms if shorten_computer option is enabled
-   local transformed = apply_computer_transform(message)
+   local transformed = apply_computer_transform(match_message, is_santa)
    if transformed then
      str = transformed
    end
@@ -617,11 +681,14 @@ ImportXML([=[
    channel("computer", str, {"computer"})
 
    -- Check for "Control room reports:" prefix and extract content for action matching
-   local control_room_message = string.match(message, "^Control room reports:%s*(.+)")
-   local action_message = control_room_message or message
+   local control_room_message = string.match(match_message, "^[Cc]ontrol room reports:%s*(.+)")
+   local action_message = control_room_message or match_message
 
    -- Check exact match actions first
    local action = computer_actions[action_message]
+   if not action and is_santa then
+     action = find_computer_action_nocase(action_message)
+   end
    local PlayComputerSound = false
 
    if action then
@@ -673,11 +740,11 @@ ImportXML([=[
        mplay("ship/computer/error", "computer")
      end
      -- Also check for Warning/Alert in the control room content
-     if PlayComputerSound and (string.find(action_message, "Warning") or string.find(action_message, "Alert")) then
+     if PlayComputerSound and (string.find(string.lower(action_message), "warning") or string.find(string.lower(action_message), "alert")) then
        mplay("ship/computer/warning", "computer")
      end
    elseif PlayComputerSound then
-     if string.find(message, "Warning") or string.find(message, "Alert") then
+     if string.find(match_message, is_santa and "warning" or "Warning") or string.find(match_message, is_santa and "alert" or "Alert") then
        mplay("ship/computer/warning", "computer")
      elseif action_type == "reports" then
        mplay("ship/computer/report", "computer")
@@ -691,35 +758,6 @@ ImportXML([=[
   </send>
   </trigger>
 
-
-  <!-- Santa box: a holiday item that swaps words in computer messages and
-       shouts them ("repair" becomes "elven work"). Undo the swap and run the
-       repair lines through the normal computer actions. -->
-  <trigger
-   enabled="y"
-   group="computer"
-   match="^.+?: (.*ELVEN WORK.*)$"
-   regexp="y"
-   send_to="14"
-   sequence="100"
-  >
-  <send>
-   local message = string.gsub(string.lower("%1"), "elven work", "repair")
-   for pattern, action in pairs(computer_actions_wildcard) do
-     local matches = {string.match(message, string.lower(pattern))}
-     if #matches > 0 then
-       mplay("misc/Santa Box Sounds/computer", "computer")
-       if action.sound then
-         mplay(action.sound, action.group or "computer")
-       end
-       if action.func then
-         action.func(unpack(matches))
-       end
-       break
-     end
-   end
-  </send>
-  </trigger>
 
   <!-- Non-computer triggers that we want to keep -->
   <trigger

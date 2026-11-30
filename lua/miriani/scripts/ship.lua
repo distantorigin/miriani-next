@@ -1444,7 +1444,7 @@ mplay("ship/computer/warning", "computer")</send>
   <trigger
    enabled="y"
    group="ship"
-      match="^A fresh cloud of frozen water crystals rains down upon the room, drifting lazily down until it impacts the deck plating, where it immediately melts\. Seconds later, the sound of rushing air comes somewhere from within the walls\.$"
+   match="^(?:A fresh cloud of frozen water crystals rains down upon the room, drifting lazily down until it impacts the deck plating, where it immediately melts\. Seconds later, the sound of rushing air comes somewhere from within the walls|You hear the distinct hiss of water being pumped through the ship's piping\. Moments later, a flurry of frozen water crystals begins to drift down from vents in the ceiling, lazily swirling through currents of air being pumped out until it settles on the deck plating, where it immediately melts into a hazardous water puddle)\.$"
    regexp="y"
    send_to="12"
    sequence="100"

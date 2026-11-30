@@ -240,7 +240,7 @@ computer_actions_wildcard = {
       local found = false
       if string.find(string.lower(match1), "artifact") then mplay("ship/computer/artifact", "computer") found = true end
       if string.find(match1, "planet") then mplay("ship/computer/planet", "computer") found = true end
-      if string.find(match1, "starship") or string.find(match1, "furner") or string.find(match1, "sleigh") then mplay("ship/computer/starship", "computer") found = true end
+      if string.find(match1, "starship") or string.find(match1, "furner") or string.find(match1, "sleigh") or string.find(match1, "%f[%w]ship%f[%W]") then mplay("ship/computer/starship", "computer") found = true end
       if string.find(match1, "space station") then mplay("ship/computer/station", "computer") found = true end
       if string.find(match1, "anomaly") then
         if not anomaly_found then
@@ -600,10 +600,13 @@ function unsanta_computer_message(message)
   return result, true
 end
 
--- Case-insensitive lookup into computer_actions (for lowercased Santa messages)
+-- Case-insensitive lookup into computer_actions (for lowercased Santa messages).
+-- "sleigh" can stand for "ship" or "starship", so try both.
 function find_computer_action_nocase(message)
+  local starship_message = string.gsub(message, "%f[%w]ship%f[%W]", "starship")
   for key, action in pairs(computer_actions) do
-    if string.lower(key) == message then
+    local lower_key = string.lower(key)
+    if lower_key == message or lower_key == starship_message then
       return action
     end
   end

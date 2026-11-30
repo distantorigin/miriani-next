@@ -1,6 +1,6 @@
 # Miriani-Next Changelog
 
-## Version 4.3.04 (In Progress)
+## Version 4.3.04
 
 ### Changed
 - Replaced redContinue3 with a version that has less bridge ambiance.

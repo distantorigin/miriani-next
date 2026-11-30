@@ -1001,6 +1001,23 @@ match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumpe
   <trigger
    enabled="y"
    group="ship"
+   match="^.+? (?:(lifts?) a heavy panel from the wall, exposing an assortment of wires, switches, and equipment|carefully replaces? a heavy panel back on the wall, concealing the exposed equipment)\.$"
+   regexp="y"
+   send_to="14"
+   sequence="100"
+  >
+  <send>
+   if "%1" ~= "" then
+     mplay("ship/misc/panelOpen", "ship")
+   else
+     mplay("ship/misc/panelClose", "ship")
+   end
+  </send>
+  </trigger>
+
+  <trigger
+   enabled="y"
+   group="ship"
    script="gagline"
    match="^You lift a small panel and crawl through\.?\s?(the resulting opening, emerging in the starship's network of ducts. Being the \w+ that you are, you replace the panel behind you\.)?$"
    regexp="y"

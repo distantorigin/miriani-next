@@ -108,8 +108,8 @@ ImportXML([=[
   <send>mplay ("ship/misc/chime", "ship")
   if config:get_option("print_airlock_chime").value == "yes" then
     print("Airlock chime")
-  end</send>
-  </trigger>
+  end</send>airlock
+  
 
   <trigger
    enabled="y"
@@ -1436,10 +1436,10 @@ mplay("ship/computer/warning", "computer")</send>
   </trigger>
 
 
-  <trigger
+<trigger
    enabled="y"
    group="ship"
-      match="^A fresh cloud of frozen water crystals rains down upon the room, drifting lazily down until it impacts the deck plating, where it immediately melts\. Seconds later, the sound of rushing air comes somewhere from within the walls\.$"
+   match="^A blast of icy air suddenly explodes from the ceiling vents, carrying with it a flurry of white snowesque frozen water crystals\.$"
    regexp="y"
    send_to="12"
    sequence="100"

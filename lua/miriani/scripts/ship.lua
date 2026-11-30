@@ -108,8 +108,8 @@ ImportXML([=[
   <send>mplay ("ship/misc/chime", "ship")
   if config:get_option("print_airlock_chime").value == "yes" then
     print("Airlock chime")
-  end</send>airlock
-  
+  end</send>
+  </trigger>
 
   <trigger
    enabled="y"
@@ -1426,7 +1426,7 @@ mplay("ship/computer/warning", "computer")</send>
   <trigger
    enabled="y"
    group="ship"
-   match="^(?:A fresh cloud of frozen water crystals rains down upon the room, drifting lazily down until it impacts the deck plating, where it immediately melts\. Seconds later, the sound of rushing air comes somewhere from within the walls|You hear the distinct hiss of water being pumped through the ship's piping\. Moments later, a flurry of frozen water crystals begins to drift down from vents in the ceiling, lazily swirling through currents of air being pumped out until it settles on the deck plating, where it immediately melts into a hazardous water puddle)\.$"
+      match="^You hear the distinct hiss of water being pumped through the ship's piping\. Moments later, a flurry of frozen water crystals begins to drift down from vents in the ceiling, lazily swirling through currents of air being pumped out until it settles on the deck plating, where it immediately melts into a hazardous water puddle\.$"
    regexp="y"
    send_to="12"
    sequence="100"
@@ -1436,10 +1436,10 @@ mplay("ship/computer/warning", "computer")</send>
   </trigger>
 
 
-<trigger
+  <trigger
    enabled="y"
    group="ship"
-   match="^A blast of icy air suddenly explodes from the ceiling vents, carrying with it a flurry of white snowesque frozen water crystals\.$"
+      match="^A fresh cloud of frozen water crystals rains down upon the room, drifting lazily down until it impacts the deck plating, where it immediately melts\. Seconds later, the sound of rushing air comes somewhere from within the walls\.$"
    regexp="y"
    send_to="12"
    sequence="100"

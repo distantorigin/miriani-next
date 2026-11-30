@@ -587,7 +587,7 @@ end</send>
   <trigger
    enabled="y"
    group="ship"
-match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumped out of) (?:the|to)? sector\.$"
+match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumped out of) (?:(?:the|to)? sector|(?:the )?([Mm]ission [Jj]umpgate))\.?$"
    regexp="y"
    send_to="12"
    sequence="100"
@@ -598,8 +598,7 @@ match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumpe
    end -- if video probe
 
    if "%1" == "left"
-   or string.find  ("%0", "entered Jumpgate")
-   or string.find ("%0", "Mission")
+   or ("%1" == "entered" and "%2" ~= "")
    or "%1" == "jumped out of" then
      mplay ("ship/move/sectorExit", "ship")
    else

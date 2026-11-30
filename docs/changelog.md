@@ -1,5 +1,14 @@
 # Miriani-Next Changelog
 
+## Version 4.3.05 (In Progress)
+
+### New
+- Christmasy airlocks now play holiday music while cycling instead of the usual elevator music.
+
+### Fixed
+- Ships entering and exiting regular jumpgates now play the sector sounds.
+- All three Santa snow box messages now play the snow sound.
+
 ## Version 4.3.04
 
 ### Changed

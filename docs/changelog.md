@@ -1,5 +1,13 @@
 # Miriani-Next Changelog
 
+## Version 4.3.04 (In Progress)
+
+### Changed
+- Replaced redContinue3 with a version that has less bridge ambiance.
+
+### Fixed
+- Santa box computer messages that swap ships for sleighs now play the right sounds, including sleighs detected in the sector.
+
 ## Version 4.3.03
 
 ### New

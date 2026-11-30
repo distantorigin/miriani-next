@@ -587,7 +587,7 @@ end</send>
   <trigger
    enabled="y"
    group="ship"
-match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumped out of) (?:(?:the|to)? sector|(?:the )?([Mm]ission [Jj]umpgate))\.?$"
+match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumped out of) (?:(?:the|to)? sector|(?:the )?((?:[Mm]ission )?[Jj]umpgate(?: to .+?)?))\.?$"
    regexp="y"
    send_to="12"
    sequence="100"

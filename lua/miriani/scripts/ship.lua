@@ -24,12 +24,17 @@ local ELEVATOR_MUSIC_MAX_SECONDS = 15
 -- stale timeout can never cut off a newer cycle's music.
 local elevator_music_token = 0
 
-function start_elevator_music()
+function start_elevator_music(kind)
   elevator_music_token = elevator_music_token + 1
   -- Stamp the room we were in when the cycle started (our own room, even when
   -- watching via camera) so the room_title trigger can stop on leaving it.
   airlock_music_room = room
-  mplay("music/theme", "elevator_music", true, nil, true)
+  if kind == "relentlessly jolly holiday" then
+    -- Santa box variant: random pick from song1, song2, ...
+    mplay("misc/Santa Box Sounds/Airlock Music/song", "elevator_music", true, nil, true)
+  else
+    mplay("music/theme", "elevator_music", true, nil, true)
+  end
   DoAfterSpecial(ELEVATOR_MUSIC_MAX_SECONDS,
     "stop_elevator_music(" .. elevator_music_token .. ")", sendto.script)
 end
@@ -1133,14 +1138,14 @@ match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumpe
   <trigger
    enabled="y"
    group="ship"
-   match="^Some lovely elevator music begins playing as the airlock cycles\.$"
+   match="^Some (lovely elevator|relentlessly jolly holiday) music begins playing as the airlock cycles\.$"
    regexp="y"
    omit_from_output="y"
    send_to="14"
    sequence="100"
   >
   <send>
-   start_elevator_music()
+   start_elevator_music("%1")
    if config:get_option("spam").value ~= "yes" then
     print("%0")
    end -- if
@@ -1150,7 +1155,7 @@ match="^(?:The|A|An|Praelor) .+? has (left|entered|exited from|jumped into|jumpe
   <trigger
    enabled="y"
    group="ship"
-   match="^Some lovely elevator music abruptly stops playing as the airlock ceases cycling\.$"
+   match="^Some (lovely elevator|relentlessly jolly holiday) music abruptly stops playing as the airlock ceases cycling\.$"
    regexp="y"
    omit_from_output="y"
    send_to="14"

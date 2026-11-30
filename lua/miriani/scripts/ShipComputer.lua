@@ -25,6 +25,20 @@ function parseTimeToSeconds(timeStr)
   return seconds
 end
 
+-- Record a newly started repair and schedule the completion notification
+function startRepairTimer(component, time_estimate)
+  repair_start_room = roomName
+  repair_component = component
+  local seconds = parseTimeToSeconds(string.lower(time_estimate))
+  repair_end_time = os.time() + seconds
+  -- Only set timer if repair notifications are enabled
+  if config:get_option("repair_notifs").value == "yes" and seconds > 0 then
+    -- Add 5 second buffer to account for timing variations
+    DoAfterSpecial(seconds + 5, "onRepairTimerComplete()", sendto.script)
+    repair_timer_id = true
+  end
+end
+
 -- Called when repair timer fires
 function onRepairTimerComplete()
   -- If repair_end_time is still in the future, this is a stale timer — ignore it
@@ -303,17 +317,7 @@ computer_actions_wildcard = {
     group = "computer",
     PlayComputerSound = true,
     func = function(component, time_estimate)
-      -- Store repair info
-      repair_start_room = roomName
-      repair_component = component
-      local seconds = parseTimeToSeconds(time_estimate)
-      repair_end_time = os.time() + seconds
-      -- Only set timer if repair notifications are enabled
-      if config:get_option("repair_notifs").value == "yes" and seconds > 0 then
-        -- Add 5 second buffer to account for timing variations
-        DoAfterSpecial(seconds + 5, "onRepairTimerComplete()", sendto.script)
-        repair_timer_id = true
-      end
+      startRepairTimer(component, time_estimate)
     end
   },
   ["(.+) will be completely repaired in approximately (.+)%."] = {
@@ -687,6 +691,35 @@ ImportXML([=[
   </send>
   </trigger>
 
+
+  <!-- Santa box: a holiday item that swaps words in computer messages and
+       shouts them ("repair" becomes "elven work"). Undo the swap and run the
+       repair lines through the normal computer actions. -->
+  <trigger
+   enabled="y"
+   group="computer"
+   match="^.+?: (.*ELVEN WORK.*)$"
+   regexp="y"
+   send_to="14"
+   sequence="100"
+  >
+  <send>
+   local message = string.gsub(string.lower("%1"), "elven work", "repair")
+   for pattern, action in pairs(computer_actions_wildcard) do
+     local matches = {string.match(message, string.lower(pattern))}
+     if #matches > 0 then
+       mplay("misc/Santa Box Sounds/computer", "computer")
+       if action.sound then
+         mplay(action.sound, action.group or "computer")
+       end
+       if action.func then
+         action.func(unpack(matches))
+       end
+       break
+     end
+   end
+  </send>
+  </trigger>
 
   <!-- Non-computer triggers that we want to keep -->
   <trigger

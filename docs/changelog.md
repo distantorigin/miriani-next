@@ -7,6 +7,9 @@
 
 ### Fixed
 - All three Santa snow box messages now play the snow sound.
+- Cannons that have been made into Gumdrops now play the reloading sound.
+- Possibly fixed names with capitals in the middle and beginning actually be appreciated by trades market when purchased and completed.
+
 
 ## Version 4.3.04
 

@@ -50,7 +50,7 @@ print_color ({"[Tradesman Market] ", "default"}, {line, "market"})
   <trigger
    enabled="y"
    group="market"
-match="^\[Tradesman Market\]\s+[A-Z][a-z]+\s+(?:Mc)?[A-Z][a-z]+'s\s+(?:has\s+canceled\s+(?:his|her)\s+sale|sale\s+has\s+(?:completed|expired))\.$"
+match="^\[Tradesman Market\]\s+[A-Z][a-zA-Z]+\s+[A-Z][a-zA-Z]+(?:\s+has\s+canceled\s+(?:his|her)\s+sale|'s\s+sale\s+has\s+(?:completed|expired))\.$"
    regexp="y"
    send_to="12"
    sequence="100"
@@ -64,7 +64,7 @@ match="^\[Tradesman Market\]\s+[A-Z][a-z]+\s+(?:Mc)?[A-Z][a-z]+'s\s+(?:has\s+can
   <trigger
    enabled="y"
    group="market"
-match="^\[Tradesman Market\]\s+(?:[A-Z][a-z]+\s+(?:Mc)?[A-Z][a-z]+)\s+has\s+bought\s+.+?\s+tradesman\s+certificates?\s+from\s+(?:[A-Z][a-z]+\s+(?:Mc)?[A-Z][a-z]+)\.$"
+match="^\[Tradesman Market\]\s+(?:[A-Z][a-zA-Z]+\s+[A-Z][a-zA-Z]+)\s+has\s+bought\s+.+?\s+tradesman\s+certificates?\s+from\s+(?:[A-Z][a-zA-Z]+\s+[A-Z][a-zA-Z]+)\.$"
    regexp="y"
    send_to="12"
    sequence="100"

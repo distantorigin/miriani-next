@@ -1,6 +1,9 @@
 @echo off
 setlocal EnableDelayedExpansion
 
+REM Run from the repo root no matter where the script was launched from
+cd /d "%~dp0.."
+
 git diff-index --quiet HEAD --
 if %errorlevel% neq 0 (
     echo [ERROR] Uncommitted changes exist
@@ -86,6 +89,34 @@ if /i not "!CONFIRM!"=="y" (
     echo Cancelled.
     pause
     exit /b 0
+)
+
+REM Fold "## Unreleased" in the changelog into a version section and push it
+REM before tagging; CI builds release notes from main's changelog.
+echo.
+echo Folding changelog...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0fold-changelog.ps1" -Version !VERSION!
+if %errorlevel% neq 0 (
+    echo [ERROR] Failed to fold changelog
+    git checkout -- docs/changelog.md
+    pause
+    exit /b 1
+)
+
+git add docs/changelog.md
+git commit -m "Bump version to !VERSION!"
+if %errorlevel% neq 0 (
+    echo [ERROR] Failed to commit changelog
+    git checkout -- docs/changelog.md
+    pause
+    exit /b 1
+)
+
+git push
+if %errorlevel% neq 0 (
+    echo [ERROR] Failed to push changelog commit
+    pause
+    exit /b 1
 )
 
 REM Create the tag

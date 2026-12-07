@@ -46,16 +46,13 @@ jobs:
         if: startsWith(github.ref, 'refs/tags')
         run: |
           VERSION="${{ steps.version.outputs.VERSION }}"
-          DATE=$(date +%Y-%m-%d)
-          # Build release notes with header, version/date, then content from docs/changelog.md
+          # Release notes are the version's section of docs/changelog.md, heading included
+          # (bump-version.bat already dated it)
           {
-            echo "# Miriani-Next Changelog"
-            echo ""
-            echo "## Version $VERSION ($DATE)"
             awk -v ver="$VERSION" '
-              /^## Version / {
+              /^## / {
                 if (found) exit
-                if (index($0, ver)) { found=1; next }
+                if (/^## Version / && index($0, ver)) found=1
               }
               found { print }
             ' docs/changelog.md

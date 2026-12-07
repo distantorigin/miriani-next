@@ -18,7 +18,7 @@
 ### Fixed
 - All three Santa snow box messages now play the snow sound.
 
-## Version 4.3.04
+## Version 4.3.04 (2026-11-30)
 
 ### Changed
 - Replaced redContinue3 with a version that has less bridge ambiance.
@@ -26,7 +26,7 @@
 ### Fixed
 - Santa box computer messages that swap ships for sleighs now play the right sounds, including sleighs detected in the sector.
 
-## Version 4.3.03
+## Version 4.3.03 (2026-11-30)
 
 ### New
 - Added sound support for coffin beds closing while inside.
@@ -37,7 +37,7 @@
 ### Fixed
 - Ships with "Mission" in their name no longer play the exit sound when entering a sector.
 
-## Version 4.3.02
+## Version 4.3.02 (2026-11-28)
 
 ### New
 - Added sounds for opening and closing coffin beds.
@@ -46,7 +46,7 @@
 - Flight control announcements will now use FC OOB messages to determine the name, which should let them match regardless of what your flight scanner is called.
 - Local editing works again for objects with quotes in the name.
 
-## Version 4.3.01
+## Version 4.3.01 (2026-11-15)
 
 ### New
 - Added sounds for Eris damaging spacesuits and forcefields.
@@ -58,7 +58,7 @@
 ### Fixed
 - Radio and speaker announcements no longer get treated as ordinary speech.
 
-## Version 4.3.00
+## Version 4.3.00 (2026-11-09)
 
 ### New
 - Added a sound for launching an interdictor.
@@ -98,7 +98,7 @@
 - The contributions buffer option actually turns the buffer off.
 - The 'conf auto' password prompt no longer shows your password.
 
-## Version 4.2.22
+## Version 4.2.22 (2026-11-09)
 
 ### Changed
 - Removed the security center ambiance in favor of the default fallback, forcing living quarters on planets.
@@ -107,7 +107,7 @@
 - Muting a sound now stops it right away if it's already playing, so muted ambiances no longer keep going until you leave the room.
 - Walking into a room whose ambiance is muted no longer leaves the previous room's ambiance looping.
 
-## Version 4.2.21
+## Version 4.2.21 (2026-11-08)
 
 ### New
 - Added a sound for the precision wormhole drive powering up.
@@ -119,12 +119,12 @@
 ### Fixed
 - The jumpgate sound now plays when you actually go through the gate instead of on the approach. The approach plays the normal relativity drive acceleration sound.
 
-## Version 4.2.20
+## Version 4.2.20 (2026-11-04)
 
 ### New
 - Added a "Print hull debris impact messages" option under conf ship. The option is enabled by default; disabling it hides the message while keeping the sound.
 
-## Version 4.2.19
+## Version 4.2.19 (2026-10-31)
 
 ### New
 - Added an "Include speech on cameras in say and communication buffers" option under conf buffers. When enabled, says you see through a camera feed are treated like normal speech and also added to the say and communication buffers, with the camera prefix removed so only the camera buffer records the line. The option is off by default, so behavior is unchanged until you turn it on.
@@ -134,7 +134,7 @@
 - The say trigger will now work correctly with certain costume and NPC names starting with 'A' or 'An'. Happy Halloween!
 - Added a variable check to the low charge alert sound trigger, so now it should fire off properly, regardless if the computer is shrill or high-pitched.
 
-## Version 4.2.18
+## Version 4.2.18 (2026-10-16)
 
 ### New
 - Added female throatfix social sounds.
@@ -143,7 +143,7 @@
 - Fixed certain option submenus like Text Tones or Sound Mutes that would begin misordering items after 10 items were available in the menu.
 - Stun detection will now automatically cap stun time to 20 minutes, similarly to the game. This effects both the status bar as well as the heartbeat ambiance that plays while stunned. (Thanks Sasha for puncturing that paint can!)
 
-## Version 4.2.17
+## Version 4.2.17 (2026-09-29)
 
 ### New
 - Added sounds for opening cans and bottles.
@@ -156,7 +156,7 @@
 - Added the x86 Visual C++ runtime to prevent architecture mismatch errors at startup.
 - Quiet automatic updates no longer disable Do Not Disturb or make foreground-only sounds behave as though MUSHclient were focused while it is in the background.
 
-## Version 4.2.16
+## Version 4.2.16 (2026-09-17)
 ### New
 - Added a sound for when you listen to a fountain.
 - Added two new robot dance sounds.
@@ -166,7 +166,7 @@
 - Add commas and periods to the room name regular expression so places like "Outreach; The Outside World Communications Superstore, Starship Registry" would get caught.
 - Trimmed silence from the beginning of the shake social sound.
 
-## Version 4.2.15
+## Version 4.2.15 (2026-09-02)
 
 ### New
 - Added a sound for when babies are trapped in a container that is not a sling or other conveyance.
@@ -187,13 +187,13 @@
 - Used some creative sound design to enhance sounds/misc/baby/babyMuffled to its full potential.
 - Turning off "Keep channel history indefinitely" in conf buffers now asks for confirmation first.
 
-## Version 4.2.14
+## Version 4.2.14 (2026-08-26)
 
 ### New
 - Added a system for per-player text tones. Text tones allow you to set a custom sound that replaces the sound used for speech or private comms on an individual basis for each player. If you wish to add new sounds, create an "alternate" folder inside sounds/ and add them there; the in-client browser will see them. They must be formatted as Ogg Vorbis (.ogg). Type 'conf tones' to begin.
 - Text tones now apply to OOC, SOOC, and ROOC. The communicator tone plays on top of the normal OOC sound instead of replacing it.
 
-## Version 4.2.13
+## Version 4.2.13 (2026-08-26)
 
 ### New
 - Added two new escalator ambiances.
@@ -202,7 +202,7 @@
 ### Changed
 - Exclude dances from the all socials menu in 'conf socials'.
 
-## Version 4.2.12
+## Version 4.2.12 (2026-08-08)
 ### New
 - Play a sound when a target ship moves from locked coordinates. (Thanks Emily!)
 - Added sound support for the push (and by extention the shove) social.
@@ -210,7 +210,7 @@
 ### Changed
 - Trimmed silence from socials/neuter/pimp2.
 
-## Version 4.2.11
+## Version 4.2.11 (2026-08-04)
 
 ### New
 - Added a begawk sound.
@@ -223,7 +223,7 @@
 - Pulled newPost8 as it was meant to be in the memescape, which it already was. No need for duplicate sounds around here. No sir. Not us.
 - Removed ship/combat/hullCritical and ship/combat/componentCritical sounds as they were identical to alarm/criticalHull and alarm/criticalComp.
 
-## Version 4.2.10
+## Version 4.2.10 (2026-07-29)
 
 ### New
 - Added sounds for viewing the starmap.
@@ -232,13 +232,13 @@
 ### Changed
 - Airlock cycle start/complete messages are now treated like regular computer announcements.
 
-## Version 4.2.09
+## Version 4.2.09 (2026-07-24)
 
 ### New
 - Added a sound for glasses shattering when flipped off of a table.
 - Added 'update reset', which deletes the local manifest and re-runs the updater to rebuild it.
 
-## Version 4.2.08
+## Version 4.2.08 (2026-07-20)
 
 ### New
 - Starmap filters now accept full names with the SM command, not just letters immediately after SM. This allows for things like sm debris or sm deb to see debris.
@@ -248,7 +248,7 @@
 - Sm.help no longer lists d = Debris as a shortcut. 'smd' has been the direction command for a while and never actually filtered debris.
 - Ship enter/exit text is only gagged for your own actions now; other people's enter/exit lines are always shown regardless of the reduce flavor text setting (broken on June 5, 2026 in 04c01a8, when the reduce flavor text option was added to ship exit). Thanks to Mark for reporting this.
 
-## Version 4.2.07
+## Version 4.2.07 (2026-07-19)
 
 ### New
 - Added a pair of new boogie dance sounds at Gage's request.
@@ -263,7 +263,7 @@
 ### Fixed
 -In some possibilities where you had airlock cycle music, you were able to not get the end trigger and the music would go on indeffinitly. I added a timer to this music so that way if the trigger didn't appear after 20 seconds, the song would end.
 
-## Version 4.2.06
+## Version 4.2.06 (2026-07-15)
 
 ### New
 - Themes can declare their own socials in theme.json via a "socials" block, with optional "social_aliases" for shorthand action names. A theme can now register a categorized, toggleable social the base pack doesn't ship, without needing a Lua edit.
@@ -284,7 +284,7 @@
 - Cleaned up the same declaration mismatch on chuckle, eep, boggle, hi5, orgasm, and why.
 - Fixed a bug where the "Automatically open changelog after updates" conf option would unreliably open the changelog.
 
-## Version 4.2.05
+## Version 4.2.05 (2026-07-14)
 
 ### New
 - Added sounds for the boogaloo, breakdance, grind and waltz dances.
@@ -298,7 +298,7 @@
 - Boosted the volume of the sound that plays when entering a nebula.
 - The post-update plugin reload no longer fails to trigger in secondary sessions when multiple clients are running.
 
-## Version 4.2.04
+## Version 4.2.04 (2026-06-28)
 
 ### New
 - Added a sound for doorbells.
@@ -312,7 +312,7 @@
 - The sound for drifting off to sleep no longer plays when Do Not Disturb is enabled.
 - Yelling no longer prints twice.
 
-## Version 4.2.03
+## Version 4.2.03 (2026-06-19)
 
 ### New
 - Shouts from speakers whose name is colored red now play the announcement sound instead of the usual shout sound. In theory, this should help pick out host shouts from regular ones.
@@ -320,7 +320,7 @@
 - Added a "View sounds" option to each theme's detail panel that shows every sound file the theme provides in a notepad window.
 - Added an "Open folder" option to each theme's detail panel that opens the theme's directory in Windows Explorer.
 
-## Version 4.2.02
+## Version 4.2.02 (2026-06-15)
 
 ### New
 - Added new bulge, yess and noo sounds.
@@ -337,7 +337,7 @@
 ### Removed
 - Removed another duplicate sound.
 
-## Version 4.2.01
+## Version 4.2.01 (2026-06-10)
 
 ### New
 - Added a sound for the squeal social.
@@ -352,7 +352,7 @@
 ### Removed
 - Removed a few duplicate social sounds.
 
-## Version 4.2.00
+## Version 4.2.00 (2026-06-08)
 
 ### New
 - Added a sound for subwarp drive being nonfunctional due to sensor interference.
@@ -394,7 +394,7 @@
 ### Removed
 - 'smd' no longer matches to debris.
 
-## Version 4.1.35
+## Version 4.1.35 (2026-06-06)
 
 ### New
 - Added new male giggle and ponder sounds.
@@ -404,7 +404,7 @@
 ### Fixed
 - Fixed sound file matching so that socials with similar names (e.g. jig/jiggle, noo/noogie) no longer randomly play each other's sounds.
 
-## Version 4.1.34
+## Version 4.1.34 (2026-06-01)
 
 ### Fixed
 - Added the GFAS alias in the code to trigger a sound on the GRABFRIEND social.
@@ -418,7 +418,7 @@
 - Added a new male sneeze sound.
 - Rather than playing a yawn then collapse sound when another player disconnects, the soundpack should choose from a disconnected sound.
 
-## Version 4.1.33
+## Version 4.1.33 (2026-05-27)
 
 ### New
 - Added sounds for the tap, bawl,  orgasm,and cower socials.
@@ -430,7 +430,7 @@
 - Added sounds for the drool and grabfriendandshrieklikegirls socials.
 - Replaced all of the female moan sounds.
 
-## Version 4.1.32
+## Version 4.1.32 (2026-05-24)
 
 ### New
 - Added sounds for the highfive social.
@@ -442,7 +442,7 @@
 ### Fixed
 - In theory, a sound should play when you try to move an already moving ship, both in manual navigation and autopilot. Please call out if something seems off.
 
-## Version 4.1.31
+## Version 4.1.31 (2026-05-23)
 ### New
 - Added female ponder sound
 - Added sounds for boggle social in both genders
@@ -450,18 +450,18 @@
 - Added sounds for headshake, roll and shake socials.
 - Added a sound for when the ship is already moving per Roran's request.
 
-## Version 4.1.30
+## Version 4.1.30 (2026-05-11)
 
 ### New
 - Added a socials volume control to the F10 volume cycling (master, sounds, environment, socials).
 - Added an option under 'conf gen' to trim trailing spaces from input commands. For example, with this option enabled, "sc art " would become "sc art" before it was sent to the game.
 
-## Version 4.1.29
+## Version 4.1.29 (2026-05-07)
 
 ### New
 - Added a sound for diving air compressors completing the fill process.
 
-## Version 4.1.28
+## Version 4.1.28 (2026-05-02)
 
 ### New
 - Added sounds for sensor interruption pulses firing (and being hit by one).
@@ -473,7 +473,7 @@
 ### Fixed
 - CDP, immobilization, and disarmament pulse firing triggers now respect the reduce spam option. Previously they always gagged the original text.
 
-## Version 4.1.27
+## Version 4.1.27 (2026-04-27)
 
 ### New
 - Added an alert sound for hull integrity compromise warnings. When hull is compromised but components are undamaged, the "no damage" sound is replaced by the hull warning alert.
@@ -486,7 +486,7 @@
 - The archaeology depth tracker extra now activates when arriving at artifact coordinates via the directional scanner. Previously, digging with a shovel, brush, pickaxe, or apparatus would not announce depth until manually scanning again.
 - Fixed archaeology depth tracker showing 0.00 feet on every dig when arriving via the directional scanner due to a room tracking issue.
 
-## Version 4.1.26
+## Version 4.1.26 (2026-04-23)
 
 ### Changed
 - Raised volume on nebula detection sound.
@@ -494,14 +494,14 @@
 ### Fixed
 - Fixed tradesman market trigger not firing for expired sales.
 
-## Version 4.1.25
+## Version 4.1.25 (2026-04-04)
 ### New
 - Added a new sm.count command, in line with what the sm.help command said should have been there. (Pull #5 - thanks Daniel!)
 
 ### Changed
 - Changed the sound for entering a nebula.
 
-## Version 4.1.24
+## Version 4.1.24 (2026-03-27)
 ### New
 - Trimmed silence from a couple sounds.
 - Boosted volume on bolt sound.
@@ -510,14 +510,14 @@
 ### Changed
 - "There are no damaged components." is now gagged when reduce spam mode is enabled.
 
-## Version 4.1.23
+## Version 4.1.23 (2026-03-20)
 ### New
 - Added a bolt sound for bolting items down.
 
 ### Fixed
 - Properly updated certificate market rejex for starting a sale.
 
-## Version 4.1.22
+## Version 4.1.22 (2026-03-10)
 ### New
 - Added sounds for punching bags.
 - Added code for the communicator linkConfirmed sound.
@@ -535,7 +535,7 @@
 - Fixed highly decorative skeeball machines not playing sounds
 - Tightened the internal camera feed trigger to avoid false matches on lines like math expressions.
 
-## Version 4.1.21
+## Version 4.1.21 (2026-03-06)
 ### New
 
 - Added game sounds for the rock machine.
@@ -547,7 +547,7 @@
 - Fixed socials like insult and flirt not showing their target when communication shortening is enabled.
 - Fixed the repair ETA timer not updating when the repair time changes mid-repair.
 
-## Version 4.1.20
+## Version 4.1.20 (2026-03-03)
 ### New
 - Added sounds for the dunk tank game found on Venus.
 - Added sounds for the hum social.
@@ -557,7 +557,7 @@
 ### Fixed
 - Fixed various regressions, like direct says, that would have previously broken through foreground sounds mode but no longer did.
 
-## Version 4.1.19
+## Version 4.1.19 (2026-03-01)
 ### New
 - Give up on Git-Cliff for now and make CI use the release notes from the changelog instead.
 
@@ -565,7 +565,7 @@
 - Shorten communication option now also applies to buffer history.
 - Update many sound paths to point at their reorganized counterparts.
 
-## Version 4.1.18
+## Version 4.1.18 (2026-03-01)
 
 ### New
 - Added all new Chicken Chase arcade sounds. Thanks to Mark for requesting. This one was fun.
@@ -580,11 +580,11 @@
 ### Fixed
 - Fixed disabling separate metafrequency buffers causing duplicate messages in the metaf buffer.
 
-## Version 4.1.17
+## Version 4.1.17 (2026-02-27)
 ### Fixed
 - Fix ambiance not immediately following power or config changes.
 
-## Version 4.1.16
+## Version 4.1.16 (2026-02-26)
 ### New
 - Added a zap for witnessing someone pick up a sanitation drone. Now it literally hurts to watch.
 - Added AI generated NPC voices to NPCs on Acrylon, Angelus and Outreach
@@ -601,7 +601,7 @@
 - Fixed scanning stations with parenthesized names like "Pax (Neutral Docking Station)" producing no output.
 - Bump MUSHclient to version distantorigin.3, fixing the find dialog in the accessible output window to instantiate once again.
 
-## Version 4.1.15
+## Version 4.1.15 (2026-02-23)
 ### New
 - Quick buffers now support backward cycling with Alt+Shift+Q; Ctrl+Alt+Q is now used to add/remove them.
 - Added a short range communication buffer.
@@ -618,7 +618,7 @@
 - Fixed cries and cry so they both call the cry sound
 - Fixed up the permissiveness of the computer trigger so metafrequency transmissions (and other things) won't trigger holographic avatars.
 
-## Version 4.1.14
+## Version 4.1.14 (2026-02-18)
 ### New
 - Mute and speech are now reset when reloading the scripts, similarly to Do Not Disturb.
 - Update MUSHclient to version distantorigin.2:
@@ -633,7 +633,7 @@
 - Fixed scan output showing "1 units away" instead of "1 unit away" when an object is exactly 1 unit away.
 - Fixed scan misidentifying planets (e.g. Class Marine) as stars when their classification began with a star classification letter.
 
-## Version 4.1.13
+## Version 4.1.13 (2026-02-12)
 ### New
 - Boosted volume on quarters ambiance.
 - Removed rocky5 and rocky6 ambiances as they were identical to other ones.
@@ -649,7 +649,7 @@
 - Trimmed excess silence from flirt and why social sounds.
 - Trimmed silence from wink1.
 
-## Version 4.1.12
+## Version 4.1.12 (2026-02-07)
 ### New
 - By request, added pizza song social
 - Added yodel sound by request.
@@ -669,7 +669,7 @@
 - Fixed drawing and holstering with holsters that start with An instead of A.
 - Fixed message board readers to play sounds for custom board readers.
 
-## Version 4.1.11
+## Version 4.1.11 (2026-02-01)
 
 ### New
 - Added sound for cake social.
@@ -677,7 +677,7 @@
 - Added a new airlock chime sound variant and gagged the text output. The new variant is set as the default.
 - Added songs category for social sounds (bears, cake, fire, horses, pirate). This category is disabled by default.
 
-## Version 4.1.10
+## Version 4.1.10 (2026-01-26)
 
 ### New
 - Added sound for air fresheners.
@@ -694,7 +694,7 @@
 - Play the debris and blockade destroyed sounds when debris and blockades are destroyed.
 - Sector notifications for unrecognized objects (like debris) now play a fallback computer sound.
 
-## Version 4.1.09
+## Version 4.1.09 (2026-01-24)
 
 ### New
 - Starship hits now count as activity for Artifact Hunting Mode.
@@ -708,7 +708,7 @@
 ### Fixed
 - Differentiate sound when your ship transmits or broadcasts a message.
 
-## Version 4.1.08
+## Version 4.1.08 (2026-01-23)
 
 ### New
 - Artifact Hunting Mode now plays audio feedback when engine silencing activates or deactivates. You'll hear a sound when the mode kicks in after inactivity and another when you start piloting again.
@@ -725,12 +725,12 @@
 ### Removed
 - Hyperlink_url2.xml plugin
 
-## Version 4.1.07
+## Version 4.1.07 (2026-01-22)
 
 ### Fixed
 - Fix critical damage sound playing on various other output like the CHARGE command.
 
-## Version 4.1.06
+## Version 4.1.06 (2026-01-22)
 
 ### New
 - Add coordinate formatting option to display space-separated coordinates (e.g., "3 3 3" instead of "3, 3, 3"). Enabled by default. Configure with conf ship 2.
@@ -752,7 +752,7 @@
 - Fix metafrequency buffer names getting corrupted when messages contain brackets.
 - Fix social hooks not playing for pluralized social names (e.g., "screams", "belches").
 
-## Version 4.1.05
+## Version 4.1.05 (2026-01-19)
 
 ### Fixed
 - Artifact hunting mode is now less invasive.
@@ -761,12 +761,12 @@
 - Others walking after the soundpack freshly reloads will no longer fail to play step sounds.
 
 
-## Version 4.1.04
+## Version 4.1.04 (2026-01-18)
 
 ### Fixed
 - Don't intercept menu numbres in conf and other menus.
 
-## Version 4.1.03
+## Version 4.1.03 (2026-01-18)
 
 ### New
 - Play the scan sound for scan all.
@@ -786,7 +786,7 @@
 - Partial hit sound now plays.
 - Peering into another room no longer changes the background ambiance.
 
-## Version 4.1.02
+## Version 4.1.02 (2026-01-16)
 
 ### New
 - Update Bass to 2.4.18. Consequently, audio will now correctly follow the default device set in Windows.
@@ -807,7 +807,7 @@
 - Planetary mining scan sound now stops if the drone isn't being held.
 - Fixed wormhole speech interrupt not working due to curly braces in object name.
 
-## Version 4.1.01
+## Version 4.1.01 (2026-01-10)
 
 ### New
 - Added an 'lg import' command to import and rename log files from any client to match the Miriani Next naming convention (DD Month YYYY.txt). To use, copy your old log .txt files into the log directory shown when running the command, then run 'lg import' to scan and rename them. The importer recognizes dates from filenames in various formats: YYYY-MM-DD, DD-MM-YYYY, YYYYMMDD, month names (December 14 2025), and underscores instead of spaces. For files that only have a day number (like Proxiani's "9th, on port 1234.txt"), the year and month are extracted from the parent directory structure (e.g., 2025/01/).
@@ -823,7 +823,7 @@
 - The Updater plugin now uses curl (instead of DoAsyncRequest) to reinstall the updater via the 'update reinstall' command. This mandates you have Windows 10 1804, released in April of 2018.
 - Bump Updater to version 1.4.5 and begin including an app manifest to ensure Windows doesn't raise error 740 when not being run as admin.
 
-## Version 4.1.00
+## Version 4.1.00 (2026-01-09)
 
 ### New
 - Comprehensive README rewrite with improved organization, clearer installation instructions, and expanded documentation for all features. You can view the README at https://github.com/distantorigin/miriani-next/
@@ -850,7 +850,7 @@
 - boggle and ponder social sounds for females.
 - Secondary ship relay sound.
 - fuzzyDeath4
-## Version 4.0.17
+## Version 4.0.17 (2026-01-07)
 ### New
 - Began work on automated GitHub builds and releases.
 - Add airlock cycling music.
@@ -888,7 +888,7 @@
 - Intelligently play a single anomaly sound even if you have GMU notifications enabled while using NAVI. (Previously this would play two alert sounds.)
 - Delete buffers that are disabled from within conf buffers.
 
-## Version 4.0.16
+## Version 4.0.16 (2025-12-29)
 ### New
 - Channel history is now infinite, automatically saving and reloading through restarts. Buffer orderings are automatically saved and restored. Up to 10,000 messages are loaded into each buffer at startup, at which point messages beyond that will be lazy-loaded as you browse. Messages are saved to a channel_history_<world-id>..db file in your main MUSHclient directory. Bugs are sure to be afoot. Consider this to be entirely experimental.
 - Added memory only mode for channel history that will always bypass the database.
@@ -901,7 +901,7 @@
 ### Changed
 - Changed spacesuit jet start sound.
 
-## Version 4.0.15
+## Version 4.0.15 (2025-12-27)
 ### New
 - Added sounds to a new action figure prize machine on NegraCaja.
 - Added experimentalTLS support to MUSHclient. Enable it from the world preferences connection screen.
@@ -926,7 +926,7 @@
 ### Removed
 - Vlog alias
 
-## Version 4.0.14
+## Version 4.0.14 (2025-12-22)
 
 ### New
 - Added the notification of the Dev Metaf channel to the launch notifications of the soundpack. As mentioned in the message, this channel is for dev chatter only and will be changed if used for anything other than discussions of code or dev work. If you are interested in deving for the SP, this is also a good channel to express interest.
@@ -936,7 +936,7 @@
 - Fixed storage bags for diving gear, armor storage, and spacesuit bags so they have a sound when wearing and removing. Note this won't work for custom items at this time.
 - Fixed the point calculator helper for point units that don't have "portable point unit" in the name.
 
-## Version 4.0.13
+## Version 4.0.13 (2025-12-21)
 
 ### Fixed
 - Changed storage bag use to actually play a sound if the color was prefixed by an rather than just a.
@@ -951,7 +951,7 @@
 - Fixed an issue where no artifact nearby would not play a sound due to an invalid trigger.
 - Fixed an issue where launching atmospheric salvagers, among other things, would play the ship exit sound.
 
-## Version 4.0.12
+## Version 4.0.12 (2025-12-21)
 
 ### New
 - Omit soundpack_ping hooks from logs.
@@ -965,7 +965,7 @@
 - Made the its a trap social not play the sector exit sound when typing "itsatrap me"
 - Fixed an error where the sound wouldn't play for Gadzook ships entering and leaving the sector
 
-## Version 4.0.11
+## Version 4.0.11 (2025-12-09)
 
 ### New
 - Add sounds for the green Santa Box (red alert jingle bells). You can set which version you hear from within the sound variants menu by typing conf variant.
@@ -994,7 +994,7 @@
 ### Changed
 - The changelog will no longer prompt to save when it's closed.
 
-## Version 4.0.10
+## Version 4.0.10 (2025-11-16)
 
 ### New
 - Added bounce social sounds.
@@ -1015,7 +1015,7 @@
 ### Fixed
 - The sound for another ship landing in front of you will now be played while on an asteroid.
 
-## Version 4.0.09
+## Version 4.0.09 (2025-11-11)
 
 ### New
 - Add find functionality (ctrl+f, f3, shift+f3) to the accessible output window. Regular expression searching is currently a work-in-progress.
@@ -1025,7 +1025,7 @@
 - Don't disable ECO_AUTOVSCROLL in the accessibel output window. This may address some of the selection issues some have been having.
 - Add an extra clause for "into the airlock" to ensure follow directional audio says out instead of enter.
 
-## Version 4.0.08
+## Version 4.0.08 (2025-11-07)
 
 ###new
 - Added a buffer option for the Newbie channel.
@@ -1042,7 +1042,7 @@
 ### Changed
 - Alert klaxons are no longer completely suppressed when reduce flavor text is enabled. The text will always be gagged by default, and will play its corresponding sound.
 
-## Version 4.0.07
+## Version 4.0.07 (2025-11-06)
 
 ### New
 - Private comms from link recipients (mainly names containing "service" or "recipient") now play a different sound instead of the standard private comm sound. Examples include: Auction Service, combat mission notification service, communication loopback recipient, etc.
@@ -1055,7 +1055,7 @@
 ### Fixed
 - Fixed counters reset to properly display output.
 
-## Version 4.0.06
+## Version 4.0.06 (2025-11-05)
 
 ### New
 - Expanded the counters system (as seen in archaeology) to track multiple activities: spatial artifacts, asteroids hauled, missions completed, debris salvaged (atmospheric, space, aquatic, and gas variants), and planetary mining expeditions.
@@ -1064,7 +1064,7 @@
 - Added an option to reset all counters upon startup or updating (defaults to on).
 - Added a sound for snatching artifacts from space.
 
-## Version 4.0.05
+## Version 4.0.05 (2025-11-04)
 
 ### New
 - Asteroid mining manufacturing facilities now have a sound for completing things. (Thanks Mark!)
@@ -1074,7 +1074,7 @@
 - Added relativity drive frequency option under 'conf ship'.
 - Added various batch scripts for developers.
 
-## Version 4.0.04
+## Version 4.0.04 (2025-11-02)
 
 ### New
 - You can now add a file to the sounds/miriani/comm/ directory that will be played for a particular metafrequency channel. Name the file using either the channel's given label, or the frequency number without periods, and it will be played instead of the standard metaf.ogg. For example, 707.ogg will be played for channel 7.07. 50000.ogg would be played for 500.00, etc. If you have channel 7.07 labeled soundpack, you could also use soundpack.ogg instead of 707.ogg.
@@ -1087,7 +1087,7 @@
 ### Fixed
 - The sound trigger for last stun shot (eject).
 
-## Version 4.0.03
+## Version 4.0.03 (2025-11-02)
 
 ### New
 - Added atmospheric vehicle descent trigger sound.
@@ -1125,7 +1125,7 @@
 ### Removed
 - Legacy index-v5.manifest and old Lua-based updater system.
 
-## Version 4.0.02
+## Version 4.0.02 (2025-10-19)
 
 Note: This release was initially going to be the debut for the new updater, but I'm pushing this ahead of time to get some bug fixes and nice-to-have features out there. Lots of work is going on behind the scenes on:
 - Brand new updater that runs outside of MUSHclient, coming in version 4.0.03. Much more stable and quick.
@@ -1185,7 +1185,7 @@ Note: This release was initially going to be the debut for the new updater, but 
 - Conf now matches correctly to some of the newer menus.
 - Triggers for tubing and cabling in asteroi dmining should be slightly more reliable.
 
-## Version 4.0.01
+## Version 4.0.01 (2025-10-14)
 
 ### New
 - Reorganized configuration menu with new "Helpers and Extras" category:
@@ -1391,7 +1391,7 @@ Note: This release was initially going to be the debut for the new updater, but 
 - Suppress unable to play audio messages, need to add a debug mode to reenable them.
 - Pickaxe now uses shovel sound and properly counts depth when tracking artifacts.
 
-## Version 4.0 (Initial Release)
+## Version 4.0 (2025-10-13, Initial Release)
 
 ### New
 - Rewritten audio system, featuring smarter muting, foreground sound support, dynamic category adding, and more.

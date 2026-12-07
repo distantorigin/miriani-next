@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## Version 4.3.06 (2026-12-07)
+
 ### New
 - smt smp and smm now show private structures along with regular. The capitalized versions smM smP and smT will still only show privates for those who want them split.
 - The changelog will now include changes for the upcoming version under an "Unreleased" section. The developer scripts will automatically date and version the changelog when you bump the version.

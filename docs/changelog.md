@@ -1,15 +1,21 @@
 # Miriani-Next Changelog
 
-## Version 4.3.05
+## Unreleased
 
 ### New
-- Christmasy airlocks now play holiday music while cycling instead of the usual elevator music.
 - smt smp and smm now show private structures along with regular. The capitalized versions smM smP and smT will still only show privates for those who want them split.
+
 ### Fixed
-- All three Santa snow box messages now play the snow sound.
 - Cannons that have been made into Gumdrops now play the reloading sound.
 - Possibly fixed names with capitals in the middle and beginning actually be appreciated by trades market when purchased and completed.
 
+## Version 4.3.05 (2026-12-01)
+
+### New
+- Christmasy airlocks now play holiday music while cycling instead of the usual elevator music.
+
+### Fixed
+- All three Santa snow box messages now play the snow sound.
 
 ## Version 4.3.04
 

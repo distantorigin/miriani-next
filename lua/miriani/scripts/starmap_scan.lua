@@ -50,6 +50,28 @@ starmaptable = {
   Y = "Buoys"
  } -- starmaptable
 
+-- Extra starmap categories pulled in alongside a filter.
+-- The game lists private objects on their own line; the lowercase/general
+-- filter shows both, while the capital letter still shows private only.
+starmapIncludes = {
+  ["Space Station"] = { "Private Space Station" },
+  ["Moon"] = { "Private Moon" },
+  ["Planet"] = { "Private Planet" },
+} -- starmapIncludes
+
+-- True when a starmap line's category (singular) belongs to the current filter.
+function starmapCategoryMatches(category)
+  if scan == "" or scan == category then
+    return true
+  end
+  for _, extra in ipairs(starmapIncludes[scan] or {}) do
+    if extra == category then
+      return true
+    end
+  end
+  return false
+end -- starmapCategoryMatches
+
 -- Word-form abbreviations for `sm <word> [filter]`.
 -- `smd` (no space) is reserved for the direction command, so debris filtering lives here.
 smAbbreviations = {
@@ -843,6 +865,7 @@ ImportXML([=[
     return print("%0")
   end -- if
 
+   starmap = {}
    EnableTrigger("starmap_filter", true)
   </send>
   </trigger>
@@ -868,12 +891,11 @@ ImportXML([=[
      starmapCounts["%1"] = count
     end -- if counting
 
-    if (not countingStarmap)
-    and ((scan == "")
-    or (scan == "%1")
-    or (string.gsub("%1", "s$", "") == scan)) then
+    local category = (string.gsub("%1", "s$", ""))
 
-    starmap  = {}
+    if (not countingStarmap)
+    and scan ~= nil
+    and (scan == "%1" or starmapCategoryMatches(category)) then
 
     -- strip out the trailing conjunction
     local names = string.gsub("%2", "%),? and", "%),")
@@ -901,14 +923,16 @@ ImportXML([=[
       names[count] = "%1"
      end -- if not ship
 
-     -- Save to our global starmap table.
-     starmap[count] = {
+     -- Save to our global starmap table (appended, so merged
+     -- categories like private stations land in the same list).
+     table.insert(starmap, {
       x = tonumber(tmp["x"]),
       y = tonumber(tmp["y"]),
       z = tonumber(tmp["z"]),
       name = names[count],
+      category = category,
       number = count
-     } -- starmap table
+     }) -- starmap table
      -- Increment the count
      count = count + 1
     end -- for loop
@@ -992,7 +1016,7 @@ return 0
        local dir = calculate_direction(coordinates, v)
        output = string.format("%s, %s, %d %d %d", dir, Trim(v.name), v.x, v.y, v.z)
       else
-       output = string.format("(%d, %d, %d) - (%s: %d) - (%s) - (Distance: %d)", v.x, v.y, v.z, scan, v.number, Trim(v.name), v.distance)
+       output = string.format("(%d, %d, %d) - (%s: %d) - (%s) - (Distance: %d)", v.x, v.y, v.z, v.category, v.number, Trim(v.name), v.distance)
       end
      end
 

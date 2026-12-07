@@ -465,7 +465,7 @@ ImportXML([=[
   <trigger
    enabled="y"
    group="shenanigans"
-   match="^(?:You crash|.+? crashes) an empty .+?(?: inscribed with .+?'s name)? over (?:your|his|her|their|its) head\.$"
+   match="^(?:You crash|.+? crashes) an? .+? over (?:your|his|her|their|its) head\.$"
    regexp="y"
    send_to="12"
    sequence="100"

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### New
+- Added sound for busting empty drinkwear over your head. Thanks Gage for the suggestion.
+
 ## Version 4.3.06 (2026-12-07)
 
 ### New

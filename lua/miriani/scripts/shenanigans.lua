@@ -462,5 +462,16 @@ ImportXML([=[
   <send>mplay("misc/Uncategorized/coffinOpen")</send>
   </trigger>
   
+  <trigger
+   enabled="y"
+   group="shenanigans"
+   match="^(?:You crash|.+? crashes) an empty .+?(?: inscribed with .+?'s name)? over (?:your|his|her|their|its) head\.$"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Dishes and More/shatter")</send>
+  </trigger>
+  
   </triggers>
 ]=])

@@ -1048,7 +1048,7 @@ match="^(?:You|[A-Z][^ ]+(?: [^ ]+){0,3}) (?:hits?|smacks?|sends?) the puck (?:f
   <trigger
    enabled="y"
    group="misc"
-   match="^In a fit of rage, .+? curls? \w+ face into a menacing snarl and hurls? .+? with all of \w+ might at .+? (?:Of course you're a terrible shot so it comes nowhere close to hitting the target, but rather smashes into the nearest wall and|where it misses by a mile and slams into the nearest wall,) shatter(?:s|ing) into a billion pieces\.(?: Good effort\.)?$"
+   match="^In a fit of rage, .+? curls? \w+ face into a menacing snarl and hurls? .+? with all of \w+ might at .+? (?:Of course you're a terrible shot so it comes nowhere close to hitting the target, but rather smashes into the nearest wall and|where it misses by a mile and slams into the nearest wall,|Fortunately .+? (?:is|are) not very athletic and it misses you by a mile, slamming into the nearest wall and) shatter(?:s|ing) into a billion pieces\.(?: Good effort\.)?$"
    regexp="y"
    send_to="12"
   >

@@ -5,6 +5,10 @@
 ### New
 - Added sound for busting empty dishes of any sort over your head. Thanks Gage for the suggestion.
 
+### Fixed
+- Fixed ragethrow not playing a sound when it was directed at your player.
+
+
 ## Version 4.3.06 (2026-12-07)
 
 ### New

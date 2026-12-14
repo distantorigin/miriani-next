@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## Version 4.3.07 (2026-12-14)
+
 ### New
 - Added sound for busting empty dishes of any sort over your head. Thanks Gage for the suggestion.
 - Added a sound for Christmas crackers.

@@ -473,5 +473,16 @@ ImportXML([=[
   <send>mplay("misc/Dishes and More/shatter")</send>
   </trigger>
   
+  <trigger
+   enabled="y"
+   group="shenanigans"
+   match="^With a deafening bang, an? .+? Christmas cracker explodes in (?:your|.+?'s?) hand\.$"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Uncategorized/cracker")</send>
+  </trigger>
+  
   </triggers>
 ]=])

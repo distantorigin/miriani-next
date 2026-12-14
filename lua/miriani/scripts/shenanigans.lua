@@ -476,7 +476,7 @@ ImportXML([=[
   <trigger
    enabled="y"
    group="shenanigans"
-   match="^With a deafening bang, an? .+? Christmas cracker explodes in (?:your|.+?'s?) hand\.$"
+   match="^With a deafening bang, an? .+? Christmas cracker explodes in (?:your|.+?'s?) hand\."
    regexp="y"
    send_to="12"
    sequence="100"

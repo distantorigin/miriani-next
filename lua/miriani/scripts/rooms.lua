@@ -547,14 +547,16 @@ function computeAmbianceFile()
         end
       end
     elseif environment.name == "planet" then
-      if environment.marine then
+      -- Dig sites come first: the terrain flags (e.g. "Small Rocky")
+      -- are sent alongside digsite and would otherwise win.
+      if environment.digsite then
+        file = environment.indoors and "cave" or "digSite"
+      elseif environment.marine then
         file = "marine"
       elseif environment.rocky and environment.outdoors then
         file = "rocky"
       elseif environment.river then
         file = environment.outdoors and "lake" or "indoorRiver"
-      elseif environment.digsite then
-        file = environment.indoors and "cave" or "digSite"
       elseif environment.terrestrial and environment.outdoors then
         file = "terrestrial"
       elseif environment.transterrestrial and environment.outdoors then

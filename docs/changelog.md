@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### New
+- Added a sound for slamming a door closed.
+
 ## Version 4.3.07 (2026-12-14)
 
 ### New

@@ -484,5 +484,16 @@ ImportXML([=[
   <send>mplay("misc/Uncategorized/cracker")</send>
   </trigger>
   
+    <trigger
+   enabled="y"
+   group="shenanigans"
+   match="^(?:You solemnly close your eyes, willing patience into your mind and body\.|.+? slams .+? shut\.$)"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Uncategorized/doorslam")</send>
+  </trigger>
+  
   </triggers>
 ]=])

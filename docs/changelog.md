@@ -5,6 +5,9 @@
 ### New
 - Added a sound for slamming a door closed.
 
+### Fixed
+- Rewildcarded air fresheners so the sound properly plays, regardless of the name of the device.
+
 ## Version 4.3.07 (2026-12-14)
 
 ### New

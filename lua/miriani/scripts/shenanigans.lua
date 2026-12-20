@@ -269,10 +269,10 @@ ImportXML([=[
 
   <!-- Air Freshener Sounds -->
 
-  <trigger
+<trigger
    enabled="y"
    group="shenanigans"
-   match="^A.+ air freshener freshens the room with the scent of .+\.$"
+   match="^(.+) freshens the room with the scent of (.+)\.$"
    regexp="y"
    send_to="12"
    sequence="100"

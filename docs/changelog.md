@@ -7,6 +7,7 @@
 
 ### Fixed
 - The star sound now plays when a star is detected alongside other things in the sector. Thanks Emily for the report.
+- Rewildcarded air fresheners so the sound properly plays, regardless of the name of the device.
 
 ## Version 4.3.07 (2026-12-14)
 

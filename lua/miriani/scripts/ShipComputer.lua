@@ -252,7 +252,7 @@ computer_actions_wildcard = {
       end
       if string.find(match1, "wormhole") then mplay("ship/computer/wormhole", "computer") found = true end
       if string.find(match1, "long%-range communication beacon") then mplay("ship/computer/beacon", "computer") found = true end
-      if string.find(match1, " star ") then mplay("ship/computer/star", "computer") found = true end
+      if string.find(match1, "%f[%w]stars?%f[%W]") then mplay("ship/computer/star", "computer") found = true end
       if not found then mplay("ship/computer/announce", "computer") end
     end
   },

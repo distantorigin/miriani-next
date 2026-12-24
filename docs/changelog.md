@@ -5,6 +5,9 @@
 ### New
 - Added a sound for slamming a door closed.
 
+### Fixed
+- The star sound now plays when a star is detected alongside other things in the sector. Thanks Emily for the report.
+
 ## Version 4.3.07 (2026-12-14)
 
 ### New

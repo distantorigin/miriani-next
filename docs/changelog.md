@@ -8,6 +8,7 @@
 ### Fixed
 - The star sound now plays when a star is detected alongside other things in the sector. Thanks Emily for the report.
 - Rewildcarded air fresheners so the sound properly plays, regardless of the name of the device.
+- The stun heartbeat should no longer play when you tab out of the window. Thanks Mark and Sasha for the report.
 
 ## Version 4.3.07 (2026-12-14)
 

@@ -433,11 +433,14 @@ end
 
 -- Check all conditions that would block ambiance playback
 function shouldPlayAmbiance()
-  if not environment then return false end
-  if cameraFeed then return false end
-  if stunned then return false end
   if config:is_dnd() then return false end
   local mode = getAmbianceMode()
+  -- The stun heartbeat doesn't depend on the room, and still plays with room ambiances off.
+  if stunned then
+    return IsConnected() and (mode == "always" or focusWindow == true)
+  end
+  if not environment then return false end
+  if cameraFeed then return false end
   if mode == "off" then return false end
   if mode == "focused" and not focusWindow then return false end
   return true
@@ -446,6 +449,7 @@ end
 -- Determine what ambiance file should play based on current environment
 -- Returns nil if no appropriate ambiance found
 function computeAmbianceFile()
+  if stunned then return "heartbeat" end
   if not environment then return nil end
 
   local file = nil
@@ -592,7 +596,10 @@ function updateAmbiance()
   if file then
     if file ~= currentAmbianceFile then
       currentAmbianceFile = file
-      SetVariable("last_ambiance_file", file)
+      -- Stun state doesn't survive a reload, so don't save the heartbeat for restoring.
+      if not stunned then
+        SetVariable("last_ambiance_file", file)
+      end
       mplay("ambiance/"..file, "ambiance", 1, nil, 1, 1, fade)
     end
   else

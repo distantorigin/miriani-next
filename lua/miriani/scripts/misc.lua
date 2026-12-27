@@ -1011,17 +1011,15 @@ match="^(?:You|[A-Z][^ ]+(?: [^ ]+){0,3}) (?:hits?|smacks?|sends?) the puck (?:f
   >
   <send>
    local time = tonumber("%1")
-   local fade = 0.8
 
    if ("%2" == "stun time") then
     stuntime = math.min(stuntime + time, 1200)
 
     if (not stunned) then
       stunned = true
-      -- updateAmbiance will stop ambiance since stunned=true
-      updateAmbiance()
       stop("environment")
-      mplay("ambiance/heartbeat", "environment", 1, nil, 1, 1, fade)
+      -- updateAmbiance swaps the room ambiance for the heartbeat since stunned=true
+      updateAmbiance()
     end -- if
 
    else

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## Version 4.3.09 (2026-12-28)
+
 ### Fixed
 - The regular roundtime beeps play again, instead of only ever getting the Memescape one.
 

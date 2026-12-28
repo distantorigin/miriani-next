@@ -110,7 +110,7 @@ As of October 13, 2025, Toastush-NG is now a hard fork of the Toastush soundpack
    local roundtime_option = config:get_option("roundtime")
    if (roundtime_option.value == "yes") and
    (roundtime == 1) then
-    mplay("misc/Injuries and Malodies/roundtime")
+    mplay("misc/Injuries and Maladies/roundtime")
    end -- if round time
 
 

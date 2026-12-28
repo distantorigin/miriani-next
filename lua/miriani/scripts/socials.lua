@@ -474,6 +474,8 @@ end
 -- only wins if sound_stem_resolves reports actual files (main pack or any
 -- enabled theme), so a theme's male/female variant plays for the matching
 -- gender, and a neuter-only main-pack sound plays for everyone else.
+-- When only additive themes provide the gendered file, it shares the pool with
+-- neuter instead of hiding it.
 -- @param social_name string The canonical social name
 -- @param gender string The gender (male, female, neuter)
 -- @return string|nil The sound file path (without extension)
@@ -490,19 +492,17 @@ function find_social_sound_file(social_name, gender)
     return "dances/" .. sound_file
   end
 
-  local candidates = {}
-  if gender and gender ~= "neuter" then
-    table.insert(candidates, "social/" .. gender .. "/" .. sound_file)
-  end
-  table.insert(candidates, "social/neuter/" .. sound_file)
+  local neuter = "social/neuter/" .. sound_file
+  local has_neuter = sound_stem_resolves(neuter)
 
-  for _, candidate in ipairs(candidates) do
-    if sound_stem_resolves and sound_stem_resolves(candidate) then
-      return candidate
+  if gender and gender ~= "neuter" then
+    local gendered = "social/" .. gender .. "/" .. sound_file
+    if sound_stem_resolves(gendered) then
+      return has_neuter and choose_gendered_stem(gendered, neuter) or gendered
     end
   end
 
-  return nil
+  return has_neuter and neuter or nil
 end
 
 --- Main entry point - play a social sound

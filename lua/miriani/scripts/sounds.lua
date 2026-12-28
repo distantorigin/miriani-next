@@ -555,6 +555,54 @@ function sound_stem_resolves(stem)
   return false
 end
 
+-- Choose between a gendered stem and its neuter counterpart. Additive themes pool
+-- with the base pack, so a gendered file that only an additive theme provides
+-- must not hide neuter sounds. Main-pack and replace-theme gendered files still
+-- win outright. Each stem is weighted by its unmuted files, so every sound is
+-- equally likely and muted ones never take a turn.
+function choose_gendered_stem(gendered, neuter)
+  local sound_dir = config:get("SOUND_DIRECTORY")
+  local path = require("pl.path")
+
+  local function files_for(stem)
+    local main, unmuted = 0, 0
+    local dir, name = path.splitpath(stem)
+    local pattern = "^" .. name:lower() .. "%d*" .. EXTENSION:gsub("%.", "%%.") .. "$"
+    for filename, meta in pairs(utils.readdir(sound_dir .. SOUNDPATH .. stem .. "*" .. EXTENSION) or {}) do
+      if not meta.directory and filename:lower():match(pattern) then
+        main = main + 1
+        if not is_sound_ignored(SOUNDPATH .. dir .. "/" .. filename) then
+          unmuted = unmuted + 1
+        end
+      end
+    end
+    for _, file in ipairs(collect_additive_theme_files(SOUNDPATH .. stem .. EXTENSION)) do
+      if not is_sound_ignored(file) then unmuted = unmuted + 1 end
+    end
+    return main, unmuted
+  end
+
+  if resolve_theme_sound(SOUNDPATH .. gendered .. EXTENSION)
+  or resolve_theme_sound(SOUNDPATH .. neuter .. EXTENSION) then
+    return gendered
+  end
+
+  local gendered_main, gendered_count = files_for(gendered)
+  if gendered_main > 0 then return gendered end
+
+  local _, neuter_count = files_for(neuter)
+  local total = gendered_count + neuter_count
+  if total == 0 then return gendered end
+
+  local pick
+  if config:get_option("synced_random").value == "yes" then
+    pick = synced_random(gendered .. "|" .. neuter, total)
+  else
+    pick = math.random(total)
+  end
+  return pick <= gendered_count and gendered or neuter
+end
+
 -- A muted ambiance still has to replace the previous room's loop. Dropping the
 -- request outright would leave the old ambiance playing in the new room.
 local function drop_ambiance_if_replacing(group, interrupt)

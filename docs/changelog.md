@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## Version 4.3.10 (2026-12-28)
+
 ### New
 - Text Tones (conf tones) now work on metafrequency communicators.
 

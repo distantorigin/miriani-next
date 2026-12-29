@@ -189,7 +189,9 @@ ImportXML([=[
      end
    end
 
-   mplay ("comm/"..sound_file, "communication")
+   local tone_speaker = string.match(speaker_part, "^(.-)%s+transmits,?$") or
+     player_text_tones.find_player(message)
+   play_player_text_tone_over(tone_speaker, "comms", "comm/"..sound_file, "communication")
 
    -- Format output based on shorten_communication setting
    local display_output

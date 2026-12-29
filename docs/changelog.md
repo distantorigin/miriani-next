@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### New
+- Text Tones (conf tones) now work on metafrequency communicators.
+
 ### Fixed
 - Fixed the noo social only ever playing the Music theme's sound with force additive mode on. The social lookup checks the male or female folder before neuter and stopped at the first match, so Music's gendered noo hid the regular and Memescape ones sitting in neuter. When only a theme provides the gendered sound, it now gets pooled with the neuter ones.
 

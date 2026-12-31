@@ -498,7 +498,7 @@ ImportXML([=[
   <trigger
    enabled="y"
    group="shenanigans"
-         match="^(?:Sensing adequate kindling, a bright, warm fire erupts inside .+\.|A few sparks rise from .+ as the fire continues to burn\.|The flames momentarily flare up as they consume .+\.)$"
+               match="^(?:Sensing adequate kindling, a bright, warm fire erupts inside .+\.|The wood in .+ crackles merrily as the fire continues to burn\.|A few sparks rise from .+ as the fire continues to burn\.|The flames momentarily flare up as they consume .+\.|A wave of heat washes over you as the fire in .+ momentarily intensifies before returning to normal\.)$"
    regexp="y"
    send_to="12"
    sequence="100"

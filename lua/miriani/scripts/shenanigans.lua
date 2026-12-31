@@ -495,5 +495,16 @@ ImportXML([=[
   <send>mplay("misc/Uncategorized/doorslam")</send>
   </trigger>
   
+  <trigger
+   enabled="y"
+   group="shenanigans"
+   match="^Sensing adequate kindling, a bright, warm fire erupts inside .+\.$"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Uncategorized/fireplace")</send>
+  </trigger>
+  
   </triggers>
 ]=])

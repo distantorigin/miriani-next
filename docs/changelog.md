@@ -4,6 +4,8 @@
 
 ### New
 - Added sound support for ship glittering.
+- 
+Added a sound for starting up a fireplace.
 
 ## Version 4.3.10 (2026-12-28)
 

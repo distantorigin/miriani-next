@@ -1442,6 +1442,17 @@ mplay("ship/computer/warning", "computer")</send>
   <trigger
    enabled="y"
    group="ship"
+   match="^(?:A coughing sound comes from deep within the bowels of the ship\. Suddenly, .+ glitter fills the air!|With a gentle whooshing sound, .+ glitter is falling from the overhead vents\.|Apropos of nothing, a storm of .+ glitter engulfs the area, obscuring your vision for a moment\.)$"
+   regexp="y"
+   send_to="12"
+   sequence="100"
+  >
+  <send>mplay("misc/Santa Box Sounds/waterCrystals", "ship")</send>
+  </trigger>
+  
+  <trigger
+   enabled="y"
+   group="ship"
       match="^A (?:shrill|high\-pitched) beep sounds as the computer announces,? &quot;(.+?) charge remaining\.&quot;$"
    regexp="y"
    send_to="12"
